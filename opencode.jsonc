@@ -1,0 +1,43 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // models:
+  "model": "anthropic/claude-sonnet-4-5",
+  "small_model": "anthropic/claude-haiku-4-5", // lightweight tasks
+  // Settings
+  "autoupdate": true,
+  "plugin": [
+    "opencode-openai-codex-auth"
+  ],
+  "tui": {
+    "scroll_acceleration": {
+      "enabled": true // macOS-style momentum scrolling
+    }
+  },
+  // MCP settings
+  "mcp": {
+    "context7": {
+      "type": "remote",
+      "url": "https://mcp.context7.com/mcp",
+      "enabled": true
+    },
+    "gh_grep": {
+      "type": "remote",
+      "url": "https://mcp.grep.app",
+      "enabled": true,
+      "timeout": 10000
+    },
+  },
+  // Agent settings
+  "default_agent": "plan",
+  "agent": {
+    "docs": {
+      "mode": "subagent",
+      "description": "Documentation writer - generates and updates markdown docs, READMEs, and guides. Can only write to .md/.mdx files.",
+      "model": "anthropic/claude-haiku-4-5", // Haiku for cost-effective docs
+      "temperature": 0.3, // More creativity for readable documentation
+      "permission": {
+        "external_directory": "deny",
+      },
+    }
+  }
+}
